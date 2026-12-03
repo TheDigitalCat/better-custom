@@ -15,9 +15,8 @@ this branch; use 0.4.2 there.
   - OpenAI-compatible endpoints
   - Anthropic-compatible endpoints
   - Ollama-compatible endpoints
-- Uses the running host's agent directory automatically
-  - Pi: `models.json`
-  - OMP: `models.yml` / `models.yaml`
+- Uses OMP's agent directory automatically (`~/.omp/agent`)
+  - `models.yml` / `models.yaml` (legacy `models.json` is still read)
 - API key modes:
   - API key (stored verbatim in the active models config)
   - none (writes a placeholder so the provider still loads)
@@ -32,21 +31,18 @@ this branch; use 0.4.2 there.
 
 ## Install
 
-From npm:
+From this fork:
 
 ```bash
-pi install npm:better-custom
+git clone https://github.com/TheDigitalCat/better-custom.git
+omp install ./better-custom
 ```
 
-From GitHub:
-
-```bash
-pi install https://github.com/ratatulieoi/better-custom
-```
+The published `better-custom@0.4.2` still targets classic Pi; use it there.
 
 ## Usage
 
-After installing, reload pi if needed, then run:
+After installing, reload omp if needed, then run:
 
 ```text
 /better-custom
@@ -94,27 +90,26 @@ overrides) are preserved.
 
 Lists configured providers and removes the selected one after confirmation.
 
-## How reasoning maps to pi
+## How reasoning maps to OMP
 
-pi exposes six thinking levels: `off, minimal, low, medium, high, xhigh`. When a
-model has `reasoning: true`, pi treats `minimal` through `high` as available.
+OMP exposes six thinking levels: `off, minimal, low, medium, high, xhigh`. When a
+model has `reasoning: true`, OMP treats `minimal` through `high` as available.
 `xhigh` is opt-in and only unlocked when explicitly mapped, and any level set to
 `null` is removed. The wizard writes a `thinkingLevelMap` to unlock `xhigh` or to
 cap reasoning below `high`.
 
 ## Configuration
 
-The extension uses the host-provided agent directory instead of hard-coding
-`~/.pi/agent`. Existing `models.yml`, `models.yaml`, or `models.json` files are
-kept in their current format. A fresh OMP config is created as `models.yml`;
-normal Pi continues to use `models.json`.
+The extension uses OMP's agent directory (`~/.omp/agent`) instead of hard-coding
+paths. Existing `models.yml`, `models.yaml`, or `models.json` files are kept in
+their current format. A fresh config is created as `models.yml`.
 
 Saving YAML rewrites its formatting and does not preserve comments.
 
 ## Files
 
 - `index.ts` — extension entry point
-- `package.json` — pi package manifest
+- `package.json` — OMP extension package manifest
 
 ## License
 
